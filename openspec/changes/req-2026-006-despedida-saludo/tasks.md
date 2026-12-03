@@ -22,8 +22,9 @@ pura y sus pruebas) y no hay límite de tamaño de PR declarado en el repo.
    7.0.x, acorde al resto del proyecto) solo a
    `tests/BetaDotnetApi.Tests/BetaDotnetApi.Tests.csproj`. No tocar
    `src/BetaDotnetApi/BetaDotnetApi.csproj`.
-4. [ ] Verde: crear `src/BetaDotnetApi/Despedida.cs` con
-   `Despedidas.Formatear(string nombre)` (ver `design.md`, ADR-01).
+4. [ ] Verde: crear `src/BetaDotnetApi/Despedida.cs` con la constante
+   `Despedidas.PrefijoDespedida` y `Despedidas.Formatear(string nombre)` (ver
+   `design.md`, ADR-01).
 5. [ ] Verde: registrar `MapGet("/despedida", ...)` en
    `src/BetaDotnetApi/Program.cs`: recorta `nombre` con `Trim()` antes de
    validar, responde `400` con `ErrorDto("NOMBRE_REQUERIDO", ...)` cuando el

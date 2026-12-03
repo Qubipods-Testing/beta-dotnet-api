@@ -12,10 +12,18 @@ recibido en la query string se usa tal cual. Se implementa como una función pur
 `Despedidas.Formatear(nombre)` en `src/BetaDotnetApi/Despedida.cs`, invocada desde
 un `MapGet("/despedida", ...)` nuevo en `Program.cs`, sin inyectar `ClientesDb`.
 
+El prefijo del texto de despedida se nombra como constante
+`Despedidas.PrefijoDespedida` (ronda 12-03, caso cola por kit) en vez de quedar
+como literal embebido en la interpolación, para que cualquier otra
+construcción que necesite el mismo prefijo lo referencie en vez de repetir el
+literal.
+
 ```csharp
 public static class Despedidas
 {
-    public static string Formatear(string nombre) => $"Hasta pronto, {nombre}";
+    public const string PrefijoDespedida = "Hasta pronto, ";
+
+    public static string Formatear(string nombre) => $"{PrefijoDespedida}{nombre}";
 }
 ```
 
