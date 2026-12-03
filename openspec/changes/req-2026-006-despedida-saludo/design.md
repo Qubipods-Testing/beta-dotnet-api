@@ -28,6 +28,30 @@ en `src/BetaDotnetApi/Clientes.cs` para mantener un único formato de error en e
 servicio. Esto sigue el mismo criterio que ya usa `GET /api/clientes/{id}` para
 sus errores (código + mensaje), sin introducir un segundo formato.
 
+### ADR-03 · El nombre se recorta (trim) antes de armar la despedida; solo espacios cuenta como ausente
+
+> Ronda de aceptación 12-03: agregar un criterio para un nombre con espacios al
+> inicio y al final, que se recortan antes de armar la despedida.
+
+El endpoint recorta (`nombre.Trim()`) el valor recibido antes de pasarlo a
+`Despedidas.Formatear`, así `" Ana "` produce `Hasta pronto, Ana` (AC-01.01.3) en
+vez de conservar los espacios internos del literal. El recorte ocurre antes de la
+validación de ADR-02, no después: un `nombre` compuesto solo por espacios
+(`"   "`) queda vacío tras el `Trim()` y cae en el mismo caso `NOMBRE_REQUERIDO`
+que la cadena vacía (AC-01.01.4), en vez de responder `Hasta pronto, ` con el
+nombre vacío. El DERCAS no distingue este caso; se decide tratarlo igual que
+"nombre ausente" por el mismo criterio de ADR-02 (un nombre sin contenido
+efectivo no es un saludo válido).
+
+```csharp
+var nombreRecortado = nombre?.Trim();
+if (string.IsNullOrEmpty(nombreRecortado))
+{
+    return Results.BadRequest(new ErrorDto("NOMBRE_REQUERIDO", ...));
+}
+return Results.Text(Despedidas.Formatear(nombreRecortado));
+```
+
 ## Riesgos
 
 - **Nombre con caracteres especiales en la query string**: no se escapa ni se
@@ -76,3 +100,7 @@ Mapa AC → verificación:
   `GET /despedida?nombre=Ana` y verificando el cuerpo `Hasta pronto, Ana`.
 - AC-01.01.2: la misma clase de prueba, pidiendo `GET /despedida` sin `nombre` y
   verificando `400` con `Codigo: "NOMBRE_REQUERIDO"`.
+- AC-01.01.3: la misma clase de prueba, pidiendo `GET /despedida?nombre=  Ana  `
+  (espacios al inicio y al final) y verificando el cuerpo `Hasta pronto, Ana`.
+- AC-01.01.4: la misma clase de prueba, pidiendo `GET /despedida?nombre=   `
+  (solo espacios) y verificando `400` con `Codigo: "NOMBRE_REQUERIDO"`.

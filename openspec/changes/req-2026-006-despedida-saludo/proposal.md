@@ -32,6 +32,8 @@ nombre recibido.
 |----|-----------|--------|
 | AC-01.01.1 | `GET /despedida?nombre=Ana` → `200 OK` con cuerpo `Hasta pronto, Ana` | US-01.01 |
 | AC-01.01.2 | `GET /despedida` sin `nombre` → `400 Bad Request` con `ErrorDto(Codigo: "NOMBRE_REQUERIDO")` | US-01.01 (caso borde, ver `design.md`) |
+| AC-01.01.3 | `GET /despedida?nombre=%20%20Ana%20%20` (`"  Ana  "`) → `200 OK` con cuerpo `Hasta pronto, Ana` (espacios al inicio y al final recortados) | US-01.01 (ronda de aceptación 12-03, ver `design.md`) |
+| AC-01.01.4 | `GET /despedida?nombre=%20%20%20` (solo espacios) → `400 Bad Request` con `ErrorDto(Codigo: "NOMBRE_REQUERIDO")` | US-01.01 (ronda de aceptación 12-03, ver `design.md`) |
 
 ## Impact
 

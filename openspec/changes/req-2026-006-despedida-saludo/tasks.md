@@ -12,9 +12,12 @@ pura y sus pruebas) y no hay límite de tamaño de PR declarado en el repo.
 2. [ ] Rojo: agregar `DespedidaEndpointTests` (integración, `WebApplicationFactory`)
    con una fábrica de pruebas que reemplaza `UseSqlServer` por
    `UseInMemoryDatabase` solo en el proyecto de pruebas, cubriendo AC-01.01.1
-   (`GET /despedida?nombre=Ana` → `200`, cuerpo `Hasta pronto, Ana`) y AC-01.01.2
-   (`GET /despedida` sin `nombre` → `400` con `Codigo: "NOMBRE_REQUERIDO"`). Deben
-   fallar porque el endpoint no existe todavía.
+   (`GET /despedida?nombre=Ana` → `200`, cuerpo `Hasta pronto, Ana`), AC-01.01.2
+   (`GET /despedida` sin `nombre` → `400` con `Codigo: "NOMBRE_REQUERIDO"`),
+   AC-01.01.3 (`GET /despedida?nombre=  Ana  ` con espacios al inicio y al final →
+   `200`, cuerpo `Hasta pronto, Ana`) y AC-01.01.4 (`GET /despedida?nombre=   `
+   solo espacios → `400` con `Codigo: "NOMBRE_REQUERIDO"`). Deben fallar porque el
+   endpoint no existe todavía.
 3. [ ] Agregar el paquete `Microsoft.EntityFrameworkCore.InMemory` (versión
    7.0.x, acorde al resto del proyecto) solo a
    `tests/BetaDotnetApi.Tests/BetaDotnetApi.Tests.csproj`. No tocar
@@ -22,12 +25,14 @@ pura y sus pruebas) y no hay límite de tamaño de PR declarado en el repo.
 4. [ ] Verde: crear `src/BetaDotnetApi/Despedida.cs` con
    `Despedidas.Formatear(string nombre)` (ver `design.md`, ADR-01).
 5. [ ] Verde: registrar `MapGet("/despedida", ...)` en
-   `src/BetaDotnetApi/Program.cs`: responde `400` con
-   `ErrorDto("NOMBRE_REQUERIDO", ...)` cuando `nombre` es nulo o vacío, y
-   `200` con `Results.Text(Despedidas.Formatear(nombre))` en caso contrario (ver
-   `design.md`, ADR-02).
+   `src/BetaDotnetApi/Program.cs`: recorta `nombre` con `Trim()` antes de
+   validar, responde `400` con `ErrorDto("NOMBRE_REQUERIDO", ...)` cuando el
+   `nombre` recortado es nulo o vacío (incluye un `nombre` compuesto solo por
+   espacios), y `200` con `Results.Text(Despedidas.Formatear(nombreRecortado))`
+   en caso contrario (ver `design.md`, ADR-02 y ADR-03).
 6. [ ] Confirmar verde: `dotnet test` desde la raíz del repo (todas las pruebas,
    incluidas las existentes).
 7. [ ] `npx openspec validate req-2026-006-despedida-saludo --strict` — corregir
    hasta que pase.
-8. [ ] Actualizar `README.md` del repo para documentar `GET /despedida`.
+8. [ ] Actualizar `README.md` del repo para documentar `GET /despedida`,
+   incluyendo que los espacios al inicio y al final de `nombre` se recortan.
