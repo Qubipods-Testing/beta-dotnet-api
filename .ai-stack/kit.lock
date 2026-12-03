@@ -1,7 +1,7 @@
 {
   "version": "skills:generate-spec@2.5,plan-repos@1.1,fix-incident@1.3,implement-change@1.12,archive-change@1.1,verify-change@1.11,publish-release@1.2,resolve-integration@1.2;security:-;sync:-;release:-",
-  "hash": "88bc06ab161e1047a06f9ef99f4ed0d2b048dc838e80f4584c8833ff9b4273d2",
-  "generatedAt": "2026-11-27T19:47:02.848Z",
+  "hash": "aca462044d0de4fb87567027d986ed4f090692184c25285e30c097f2c6bf44c5",
+  "generatedAt": "2026-12-03T18:04:43.152Z",
   "files": [
     ".claude/skills/archive-change/SKILL.md",
     ".claude/skills/fix-incident/SKILL.md",
@@ -19,6 +19,12 @@
     ".ai-stack/contracts/clientes-api/openapi.json",
     ".ai-stack/contracts/index.json",
     ".ai-stack/contracts/mock-server.mjs",
-    ".agentos/.gitignore"
-  ]
+    ".agentos/.gitignore",
+    ".claude/settings.json"
+  ],
+  "mergeKeys": {
+    ".claude/settings.json": [
+      "attribution"
+    ]
+  }
 }
