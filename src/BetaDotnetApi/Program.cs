@@ -22,6 +22,14 @@ app.MapGet("/api/clientes/{id:int}", async (int id, ClientesDb db) =>
         : Results.Ok(ClienteDto.Desde(cliente));
 });
 
+app.MapGet("/despedida", (string? nombre) =>
+{
+    var nombreRecortado = nombre?.Trim();
+    return string.IsNullOrEmpty(nombreRecortado)
+        ? Results.BadRequest(new ErrorDto("NOMBRE_REQUERIDO", "El parámetro 'nombre' es obligatorio."))
+        : Results.Text(Despedidas.Formatear(nombreRecortado));
+});
+
 app.Run();
 
 public partial class Program { }
