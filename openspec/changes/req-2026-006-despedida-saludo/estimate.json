@@ -1,0 +1,4 @@
+{
+  "traditionalHours": 7,
+  "basis": "Serie A: ~1h función de formateo y endpoint, ~2.5h pruebas red-green (unitarias + integración con fábrica InMemory, incluidas AC-01.01.3/.4 de recorte de espacios), ~1.5h caso borde de nombre ausente/solo espacios y ErrorDto, ~1h validación openspec y README, ~1h revisión."
+}
