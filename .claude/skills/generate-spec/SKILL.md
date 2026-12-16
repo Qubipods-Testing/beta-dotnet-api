@@ -17,7 +17,7 @@ no code without an approved proposal.
    request code the instruction gives you (keep historical prefixes unchanged; e.g. `req-2026-porqt-0011-<short-slug>`) so
    the portal links the package back to its request automatically — with:
    - `proposal.md` — Why, What Changes, Capabilities, acceptance criteria traced
-     to the DERCAS, Impact (series of small PRs), Non-goals.
+     to the DERCAS, Impact (one series and one pull request per code milestone), Non-goals.
    - `design.md` — key decisions (ADRs), risks, how acceptance maps to verification.
      Preserve every DERCAS decision code and quote its approved decision without replacing it.
      If the change adds or modifies any screen, it MUST include a `## UI` section:
@@ -35,7 +35,7 @@ no code without an approved proposal.
      and the mockup only covers the states the Figma does not show.
    - `tasks.md` — the apply plan, red tests first. Each `## Serie <key>` is a construction
      series that a separate build run implements. Name each construction series with a
-     level-two heading `## Serie <KEY> — <title>`. KEY is letters and digits, optionally in hyphen-separated groups (A, B, INC-01), unique within the package. The mockup belongs to this spec package,
+     level-two heading `## Serie <KEY> — <title>`. KEY is letters and digits, optionally in hyphen-separated groups (A, B, INC-01), unique within the package. Each series is a code milestone: it leaves the code working with its tests green and delivers something verifiable or something the next series builds on. Size is not a criterion: never split a milestone to cut lines or files, and never merge two milestones to save pull requests. The mockup belongs to this spec package,
      not to construction: never list it as a `## Serie`; if you mention it, put it under a
      non-series heading (for example `## Mockup`) and tick it.
    - `specs/<capability>/spec.md` — ADDED/MODIFIED requirements with SHALL and
@@ -86,7 +86,7 @@ no code without an approved proposal.
    blocks the AI Architect's approval). Fix every `ERROR` line and run it again until it passes.
    Never open or update the pull request with a contract it rejects, except for a `casing` left
    out as an open question.
-5. Run `npx openspec validate <change-id>` until it passes.
+5. Run `openspec validate <change-id>` until it passes. Use the installed `openspec` CLI version 2 or later (`@fission-ai/openspec`, Node 22.20+); never `npx openspec`, which fetches an unrelated npm package. If `openspec --version` fails or is below 2, install it with `npm i -g @fission-ai/openspec@2` first.
 6. Open a pull request against the base branch the instruction names under "Rama base" (the
    repository's default branch when it names none; see the hard rules). Never merge it yourself: the AI Architect
    reviews the package in Qubipods Studio straight from this pull request, before any
@@ -104,17 +104,39 @@ the instruction names.
 - Apply each requested change in the file it names. The quoted text locates the block even if
   the file moved; the note says what to change.
 - The general note, when present, applies to the whole package.
-- Keep everything else as it is; run `npx openspec validate <change-id>` again and, when the package
+- Keep everything else as it is; run `openspec validate <change-id>` again and, when the package
   has contracts, `node .claude/skills/generate-spec/check-contracts.mjs openspec/changes/<change-id>/contracts/*.contract.json`
   until both pass. Contract problems the instruction lists come from that same validation.
 - The platform opens the pull request onto the reviewed branch. In its description, list each requested change and
   how it was applied, or why it could not be applied.
 
+## Definición corta
+When the instruction has this heading, use its approved problem, outcome, scope
+and Given/When/Then as binding. Inspect the target repository for omitted technical
+details. In `design.md` write `## Supuestos y preguntas`. For every technical inference
+cite `path:line@commit` (or a line range) from the revision you inspected and explain
+what it supports. For each open question use a Markdown table with ID, category,
+status and the relevant boundary, contract or criterion. Ambiguous commitments stay
+open. Tag each question Scope, Contract, Acceptance or Technical (use the client's
+language in the artifact). Do not infer a new business requirement, publish a
+contract to fill a gap, or change the approved acceptance.
+
+Reference the responsible IDs in `proposal.md` and link to their scenarios in the
+delta. For each criterion assigned to this repository, write exactly one
+`#### Scenario: AC-00.01.1 — <title>` with equivalent behavior. Just below its
+heading write `<!-- dercas-ac originRef=<provided originRef> code=AC-00.01.1 role=owner -->`.
+Copy the given originRef and code verbatim. For integration work in another
+repository's criterion, add only pertinent support scenarios with the same
+originRef and code and `role=support`. Cite the shared or pinned contract that
+connects them. A support scenario never satisfies the responsible assignment.
+Keep historical scenarios and their existing marks intact when modifying a
+requirement, even if a visible criterion code is reused.
+
 ## Hard rules
 - Requirement format (SHALL, Scenario) stays in English.
 - Client-facing narrative follows the tenant's document language.
 - `estimate.json` is traditional hours (human, no AI), a positive integer.
-- Small PRs, one intent. No secrets, no real client data.
+- One pull request per code milestone; size is not a criterion. No secrets, no real client data.
 - Base branch: take it from the instruction's "Rama base" block. When the instruction names
   none, use the repository's default branch, resolved with
   `gh repo view --json defaultBranchRef -q .defaultBranchRef.name` (or

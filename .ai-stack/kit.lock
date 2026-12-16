@@ -1,13 +1,14 @@
 {
-  "version": "skills:generate-spec@2.5,plan-repos@1.1,fix-incident@1.3,implement-change@1.12,archive-change@1.1,verify-change@1.11,publish-release@1.2,resolve-integration@1.2;security:-;sync:-;release:1.3;integrate:app",
-  "hash": "aca462044d0de4fb87567027d986ed4f090692184c25285e30c097f2c6bf44c5",
-  "generatedAt": "2026-12-03T21:09:56.658Z",
+  "version": "skills:generate-spec@2.8,plan-repos@1.2,plan-activities@1.0,fix-incident@1.3,implement-change@1.13,archive-change@1.2,verify-change@1.12,publish-release@1.2,resolve-integration@1.2;security:-;sync:-;release:1.3;integrate:app",
+  "hash": "7a248d8e18f9c47b8824627f686a3e4a5ed2f18c68af95f12a1893b3699295b3",
+  "generatedAt": "2026-12-10T14:25:00.829Z",
   "files": [
     ".claude/skills/archive-change/SKILL.md",
     ".claude/skills/fix-incident/SKILL.md",
     ".claude/skills/generate-spec/SKILL.md",
     ".claude/skills/generate-spec/check-contracts.mjs",
     ".claude/skills/implement-change/SKILL.md",
+    ".claude/skills/plan-activities/SKILL.md",
     ".claude/skills/plan-repos/SKILL.md",
     ".claude/skills/publish-release/SKILL.md",
     ".claude/skills/resolve-integration/SKILL.md",
@@ -19,12 +20,6 @@
     ".ai-stack/contracts/clientes-api/openapi.json",
     ".ai-stack/contracts/index.json",
     ".ai-stack/contracts/mock-server.mjs",
-    ".agentos/.gitignore",
-    ".claude/settings.json"
-  ],
-  "mergeKeys": {
-    ".claude/settings.json": [
-      "attribution"
-    ]
-  }
+    ".agentos/.gitignore"
+  ]
 }
